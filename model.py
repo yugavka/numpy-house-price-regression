@@ -22,8 +22,14 @@ def impute_nan_with_mean(X):
     means = np.nan_to_num(np.nanmean(X, axis=0), nan=0.0)
     return np.where(np.isnan(X), means, X)
 
-# Step 2 - compute_iqr_bounds (not yet solved)
-# TODO: implement
+# Step 2 - compute_iqr_bounds
+def compute_iqr_bounds(X, k=1.5):
+    X = np.asarray(X, dtype=float)
+    q1, q3 = np.percentile(X, [25, 75], axis=0)
+    iqr = q3 - q1
+    lower = q1 - k * iqr
+    upper = q3 + k * iqr
+    return lower, upper
 
 # Step 3 - clip_columns (not yet solved)
 # TODO: implement
