@@ -42,8 +42,11 @@ def make_ratio_feature(numerator, denominator, eps=1e-8):
     den = np.asarray(denominator, dtype=float)
     return num / (den + eps)
 
-# Step 5 - append_column (not yet solved)
-# TODO: implement
+# Step 5 - append_column
+def append_column(X, col):
+    X = np.asarray(X, dtype=float)
+    col = np.asarray(col, dtype=float)
+    return np.column_stack((X, col))
 
 # Step 6 - one_hot_encode (not yet solved)
 # TODO: implement
